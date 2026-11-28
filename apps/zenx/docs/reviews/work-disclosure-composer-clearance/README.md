@@ -1,0 +1,14 @@
+# Opening a completed tool result above the draft
+
+These are original screenshots of the full ZenX renderer with a synthetic 30-turn thread and stubbed replies in Linux Chromium 131.0.6778.0, not native macOS or Windows. Dark English at 1280 × 800 uses keyboard Enter; light Chinese at 960 × 760 uses a click at the visible button position. Both contain the same completed synthetic turn and unsent follow-up. No shell command was run. The baseline is merged #761 `9e65c3493b668e25d34c3942974716b7360b2e7e`; the candidate is the same build with only this local disclosure adjustment.
+
+| Same activation | Closed | Merged after opening | Local candidate after opening |
+| --- | --- | --- | --- |
+| Dark | [Original](dark-exact-01-closed.png) | [Original](dark-exact-02-expanded.png) | [Original](dark-fixed-02-expanded.png) |
+| Light | Same placement, 45 px above the composer | [Original](light-exact-02-expanded.png) | [Original](light-fixed-02-expanded.png) |
+
+Open a completed turn above the end of the conversation and expose the work summary. Scroll until the closed command header starts 45 px above the composer. Press Enter on the already focused header (focus itself did not scroll) or click the visible header. The merged build expands the details without moving the transcript; the first line of output starts about 57 px below the top of the composer. The candidate moves only the outer transcript enough to reveal the output viewport, leaving the activated header on screen with its existing focus. The visible output area is still capped at 260 px; physical wheel scrolling inside it reaches the final line [as shown here](light-fixed-motion-04-output-tail.png), without moving the transcript. The unsent draft remains unchanged.
+
+This is scoped to direct activation of a completed single tool detail while above the end; no new behavior for active streaming, grouped tools, programmatic Find/quote reveals or closing the detail. A local follow-up test with animation enabled closed and reopened the same already-visible detail without a second scroll. The broader local candidate stack also passed in both themes.
+
+Closest reference: [T3 Code #21967](https://github.com/pingdotgg/t3code/issues/21967). Its contributor reports the same desktop-sized interaction through the actual Linux Chromium client on commit `70e5e384da` with a completed tool row and later answer; a header at y=608 stayed fixed and the expanded content ran beneath the composer. The proposed interaction is to expose newly opened content without losing its header. The report includes measurements but no published screenshot and no equivalent fixed version was run here. It is a matched behavior reference, not a score or a peer before/after image. No independent scoring or native validation. The upload contains evidence only, not product code.
