@@ -1,0 +1,14 @@
+# Keep numbered steps inside the reply column at large text sizes
+
+Same bilingual synthetic reply at 1600 × 1000 (dark, English interface) and 960 × 860 (light, Chinese interface). Original PNGs from the full ZenX renderer in Linux Chromium 131.0.6778.0, offline with synthetic protocol replies. These are not native macOS/Windows screenshots. No real service, account, project or message is involved.
+
+| View | Merged #761, 15 px | Local 21 px, prior list inset | Local 21 px, size-aware list inset |
+| --- | --- | --- | --- |
+| Wide dark | [Original](dark-exact.png) | [Original](dark-stack.png) | [Original](dark-gutter.png) |
+| Narrow light | [Original](light-exact.png) | [Original](light-stack.png) | [Original](light-gutter.png) |
+
+Merged source: `9e65c3493b668e25d34c3942974716b7360b2e7e`. Both 21 px columns are from the same local candidate stack, differing only in the list inset. Do not read merged versus 21 px as an isolated screenshot comparison, or these PNGs as evidence that 21 px shipped.
+
+Open the existing synthetic thread and leave a draft. In the local build, select the largest conversation text size from Appearance, return and find the long reply containing lists starting at 10 and 98. The screenshot positions the same heading; normal wrapping may move later lines. In the middle column at 21 px, 10 extends slightly to the left of the paragraph and 100 extends about 17 px past it. In the right column both markers are inside the reply column. The list that crosses from 99 to 100 gets the full three-digit inset before the first line. The nested one-digit list retains its own 30 px inset. The two expanded insets measure 42.4 and 54.1 px, versus 30 px for both before. At 960 px a sentence wraps onto one extra line in the corrected list; the type does not shrink to compensate. The window does not scroll horizontally. Reply text is 15 or 21 px while fenced code is 12.9 px and the composer and sidebar labels remain 14 px in all six runs. The draft stays intact.
+
+Reference: [T3 Code #32790 contributor experiment, with original screenshots and runtime notes](https://gist.github.com/voltcrash/879f3108967616ac86fd183f4707df73#file-after-chat32-assistant-png). The dark 1600 × 1000 screenshot shows large reply body and bullets, smaller fenced code and unchanged composer scale in the same rendering surface; the author separately reports no overflow with numbered 10/11 at 32 px. The image itself shows bullets, not those numbered items. This is the author's isolated web run at fork head `f5318fc72177260494e93d3638701838fc603d93`, not a verified upstream release, a self-run T3 capture, or proof that a physical font size changes with window size. The lesson applied here is to size marker space with the text while leaving unrelated regions unchanged, not to transplant the 32 px choice or to judge the products from mismatched copy. No independent score for this scene. This commit archives evidence only.
